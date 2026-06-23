@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/contact-form";
+export const metadata: Metadata={title:"Plan Your Journey"};
+export default function Contact(){return <section className="contact-wrap"><div className="contact-info"><p className="eyebrow light">Let’s begin</p><h1>Tell us<br/>what calls<br/><em>you.</em></h1><p>No two journeys should feel the same. Share a little about your dream and we’ll shape the details around you.</p><div className="contact-details"><span>Write to us</span><a href="mailto:hello@maiyanasamburu.com">hello@maiyana<br/>samburu.com</a><span>Call / WhatsApp</span><a href="tel:+254700000000">+254 700 000 000</a><span>Our home</span><p>Samburu County<br/>Northern Kenya</p></div></div><div className="contact-form"><p className="eyebrow">Plan your escape</p><h2>Let’s create something remarkable.</h2><ContactForm/></div></section>}

@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+# Next.js
+/.next
+/out
+
+# local development
+*.log
+*.tsbuildinfo
+
+# environment files
+.env*
+
+# operating system
+.DS_Store
+Thumbs.db
