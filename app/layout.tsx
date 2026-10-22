@@ -8,8 +8,26 @@ const display = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-displ
 const sans = Manrope({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: { default: "Maiyana Samburu | Journeys Into The Wild", template: "%s | Maiyana Samburu" },
-  description: "Private, deeply personal journeys through Samburu — crafted with local knowledge and quiet luxury.",
+  metadataBase: new URL("https://mayianasamburu.com"),
+  title: { default: "Mayiana Samburu | Private Villa & Sanctuary Accommodation", template: "%s | Mayiana Samburu" },
+  description: "An exclusive private villa and Airbnb accommodation in Samburu, Northern Kenya. Offering quiet luxury, panoramic verandas, modern comfort, and an unhurried savanna stay.",
+  keywords: ["Mayiana Samburu", "Mayiana Villa", "Samburu Airbnb", "Samburu private accommodation", "luxury villa Samburu", "Kenya safari stay"],
+  openGraph: {
+    title: "Mayiana Samburu | Private Villa & Accommodation",
+    description: "Your private architectural home in the northern Kenyan savanna. Complete privacy, modern amenities, and breathtaking horizons.",
+    url: "https://mayianasamburu.com",
+    siteName: "Mayiana Samburu",
+    images: [
+      {
+        url: "/images/mayiana-hero-exterior.jpg",
+        width: 1200,
+        height: 800,
+        alt: "Mayiana Villa exterior in Samburu",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

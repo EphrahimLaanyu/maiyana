@@ -3,11 +3,103 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { Reveal } from "@/components/reveal";
+import { BeadLine } from "@/components/safari-motifs";
 
-export const metadata: Metadata = { title: "Our Story" };
+export const metadata: Metadata = {
+  title: "Our Story | The Mayiana Vision",
+  description: "The story of Mayiana Villa: an architectural private sanctuary built in the northern Kenyan savanna, offering unhurried tranquility and respectful hospitality.",
+};
 
-export default function About() { return <>
-  <section className="page-hero"><Image src="/images/impala.jpg" alt="Impala in the Samburu wilderness" fill priority/><div><p className="eyebrow light">Born of this place</p><h1>Rooted in<br/><em>Samburu.</em></h1></div><p className="sub">A local travel studio creating intimate journeys that honour the land, its wildlife and the communities that keep its stories alive.</p></section>
-  <section className="section"><div className="story-grid"><Reveal><p className="eyebrow">Our beginning</p><h2>Travel should leave more than footprints.</h2></Reveal><Reveal className="prose" delay={.1}><p>Maiyana began with a simple belief: the most moving journeys are not performed for you, but shared with you. Our home is Samburu — a place of immense beauty, living tradition and remarkable resilience.</p><p>We pair deep local knowledge with thoughtful comfort, creating space for unhurried encounters. Your guide knows where elephants cross at dawn, whose stories live in the mountain, and when the best plan is to simply stop and listen.</p><p>Every journey supports local livelihoods and respects the delicate systems that make Northern Kenya extraordinary.</p></Reveal></div><div className="split-image"><Reveal><div style={{height:"100%",position:"relative"}}><Image src="/images/car-2.jpg" alt="Maiyana safari vehicle" fill/></div></Reveal><Reveal delay={.12}><div style={{height:"100%",position:"relative"}}><Image src="/images/croc.jpg" alt="Wildlife in Samburu" fill/></div></Reveal></div></section>
-  <section className="section" style={{background:"var(--cream)"}}><div className="section-heading"><Reveal><p className="eyebrow">What guides us</p><h2>Our compass.</h2></Reveal><Reveal><p>Luxury, to us, is not excess. It is access, time, privacy and the rare privilege of feeling truly connected to a place.</p></Reveal></div><div className="values">{[["01","Belonging","Journeys led by people whose lives and histories are woven into this landscape."],["02","Reverence","A light footprint, responsible encounters and real investment in the places we visit."],["03","Wonder","Room for spontaneity, surprise and those unplanned moments you remember forever."]].map(v=><article className="value" key={v[0]}><span className="num">{v[0]}</span><h3>{v[1]}</h3><p>{v[2]}</p></article>)}</div><div style={{textAlign:"center",marginTop:60}}><Link href="/packages" className="button dark">Find your journey <ArrowUpRight size={15}/></Link></div></section>
-  </> }
+export default function About() {
+  return (
+    <>
+      <section className="page-hero">
+        <Image
+          src="/images/mayiana-hero-exterior.jpg"
+          alt="Mayiana Villa in the Samburu landscape"
+          fill
+          priority
+        />
+        <div>
+          <p className="eyebrow light">Born of this place</p>
+          <h1>Rooted in<br /><em>Samburu.</em></h1>
+        </div>
+        <p className="sub">
+          A private architectural sanctuary created for those seeking seclusion, quiet luxury, and an authentic connection to northern Kenya.
+        </p>
+      </section>
+
+      <section className="section">
+        <div className="story-grid">
+          <Reveal>
+            <p className="eyebrow">Our Beginning</p>
+            <h2>A home where the wild meets stillness.</h2>
+          </Reveal>
+          <Reveal className="prose" delay={0.1}>
+            <p>
+              Mayiana began with a vision: to build a private home in Samburu that feels completely at one with the land. While northern Kenya is renowned for its iconic wildlife and rugged beauty, we felt what was missing was a genuine private home — a place where travelers, families, and creators could stay without the schedule of a lodge or the rush of a tour group.
+            </p>
+            <p>
+              Mayiana means <em>blessing</em> in the Samburu language. From the soaring cathedral ceilings to the shaded terraces and solar-powered amenities, every corner of the villa is built to provide an unhurried haven. Here, mornings begin with fresh coffee as the sun lights up the mountain ridges, and nights end beneath a canopy of stars.
+            </p>
+            <p>
+              We operate with deep respect for our neighbors and the natural ecosystems. The property relies on clean solar energy, supports local community staff, and encourages travelers to experience Samburu on their own terms.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="split-image">
+          <Reveal>
+            <div style={{ height: "100%", position: "relative" }}>
+              <Image src="/images/mayiana-living-doors.jpg" alt="Mayiana open living room looking outdoors" fill />
+            </div>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <div style={{ height: "100%", position: "relative" }}>
+              <Image src="/images/mayiana-sunrise.jpg" alt="Sunrise over Samburu mountains" fill />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "var(--cream)" }}>
+        <BeadLine />
+        <div className="section-heading">
+          <Reveal>
+            <p className="eyebrow">Our Values</p>
+            <h2>What guides us.</h2>
+          </Reveal>
+          <Reveal>
+            <p>
+              True luxury is not excess. It is space, privacy, unhurried time, and the rare privilege of feeling truly at home in the wild.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="values">
+          <article className="value">
+            <span className="num">01</span>
+            <h3>Privacy & Space</h3>
+            <p>Exclusive use of the entire villa and grounds ensures your stay is undisturbed, peaceful, and entirely on your own schedule.</p>
+          </article>
+          <article className="value">
+            <span className="num">02</span>
+            <h3>Respect for Land</h3>
+            <p>100% solar powered, thoughtful water conservation, and deep partnerships with the local Samburu community.</p>
+          </article>
+          <article className="value">
+            <span className="num">03</span>
+            <h3>Gentle Hospitality</h3>
+            <p>Attentive local caretaker support that respects your solitude while ensuring your stay is seamless from arrival to farewell.</p>
+          </article>
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: 60 }}>
+          <Link href="/contact" className="button dark">
+            Plan your stay at Mayiana <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

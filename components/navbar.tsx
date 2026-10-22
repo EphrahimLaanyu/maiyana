@@ -8,9 +8,10 @@ import { useEffect, useRef, useState } from "react";
 
 const links = [
   { href: "/", label: "Home", index: "01" },
-  { href: "/about", label: "Our story", index: "02" },
-  { href: "/packages", label: "Journeys", index: "03" },
-  { href: "/contact", label: "Contact", index: "04" },
+  { href: "/the-house", label: "The House", index: "02" },
+  { href: "/explore-samburu", label: "Explore Samburu", index: "03" },
+  { href: "/about", label: "Our story", index: "04" },
+  { href: "/contact", label: "Book your stay", index: "05" },
 ];
 
 export function Navbar() {
@@ -42,28 +43,63 @@ export function Navbar() {
   return (
     <header className={`nav-premium ${scrolled || path !== "/" ? "is-scrolled" : ""} ${hidden ? "is-hidden" : ""} ${open ? "menu-is-open" : ""}`}>
       <div className="nav-shell">
-        <Link href="/" className="nav-brand" aria-label="Maiyana Samburu home">
+        <Link href="/" className="nav-brand" aria-label="Mayiana Samburu home">
           <span className="nav-monogram"><i/>M</span>
-          <span className="nav-wordmark"><b>MAIYANA</b><small>SAMBURU · KENYA</small></span>
+          <span className="nav-wordmark"><b>MAYIANA</b><small>SAMBURU · KENYA</small></span>
         </Link>
 
         <nav className="nav-desktop" aria-label="Main navigation">
-          {links.map(link => <Link key={link.href} className={path === link.href ? "active" : ""} href={link.href}><span>{link.label}</span><i/></Link>)}
+          {links.map(link => (
+            <Link key={link.href} className={path === link.href ? "active" : ""} href={link.href}>
+              <span>{link.label}</span>
+              <i/>
+            </Link>
+          ))}
         </nav>
 
-        <Link href="/packages#builder" className="nav-plan"><span>Plan a journey</span><i><ArrowUpRight size={16}/></i></Link>
+        <Link href="/contact" className="nav-plan">
+          <span>Book your stay</span>
+          <i><ArrowUpRight size={16}/></i>
+        </Link>
 
-        <button className="nav-menu-button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="safari-menu" aria-label={open ? "Close menu" : "Open menu"}>
+        <button className="nav-menu-button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="mayiana-menu" aria-label={open ? "Close menu" : "Open menu"}>
           <span className="menu-label">{open ? "Close" : "Menu"}</span><span className="menu-lines"><i/><i/></span>
         </button>
       </div>
 
-      <div className="nav-overlay" id="safari-menu" aria-hidden={!open}>
-        <div className="nav-overlay-art"><Image src="/images/lion.jpg" alt="Lion in Samburu" fill sizes="45vw" priority={false}/><div className="nav-art-caption"><span>Maiyana field note · 01</span><p>Somewhere beyond the<br/>familiar, wonder waits.</p></div></div>
+      <div className="nav-overlay" id="mayiana-menu" aria-hidden={!open}>
+        <div className="nav-overlay-art">
+          <Image src="/images/mayiana-living-grand.jpg" alt="Mayiana living room interior" fill sizes="45vw" priority={false}/>
+          <div className="nav-art-caption">
+            <span>Mayiana Sanctuary · Samburu</span>
+            <p>Your private architectural retreat<br/>in the northern wilderness.</p>
+          </div>
+        </div>
         <div className="nav-overlay-main">
-          <p className="nav-overlay-kicker">Explore Maiyana</p>
-          <nav className="nav-overlay-links" aria-label="Menu navigation">{links.map(link => <Link key={link.href} className={path === link.href ? "active" : ""} href={link.href}><sup>{link.index}</sup><span>{link.label}</span><ArrowUpRight size={22}/></Link>)}</nav>
-          <div className="nav-overlay-bottom"><div><span>Find us</span><p>0.5104° N · 37.1612° E<br/>Samburu, Northern Kenya</p></div><div><span>Say hello</span><a href="mailto:hello@maiyanasamburu.com">hello@maiyana<br/>samburu.com</a></div><div><span>Follow</span><a href="#">Instagram ↗</a></div></div>
+          <p className="nav-overlay-kicker">Experience Mayiana</p>
+          <nav className="nav-overlay-links" aria-label="Menu navigation">
+            {links.map(link => (
+              <Link key={link.href} className={path === link.href ? "active" : ""} href={link.href}>
+                <sup>{link.index}</sup>
+                <span>{link.label}</span>
+                <ArrowUpRight size={22}/>
+              </Link>
+            ))}
+          </nav>
+          <div className="nav-overlay-bottom">
+            <div>
+              <span>Location</span>
+              <p>0.5104° N · 37.1612° E<br/>Samburu County, Northern Kenya</p>
+            </div>
+            <div>
+              <span>Inquiries</span>
+              <a href="mailto:hello@mayianasamburu.com">hello@mayiana<br/>samburu.com</a>
+            </div>
+            <div>
+              <span>Follow</span>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </header>

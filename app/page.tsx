@@ -2,69 +2,394 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "@phosphor-icons/react/dist/ssr/ArrowDown";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { WifiHigh } from "@phosphor-icons/react/dist/ssr/WifiHigh";
+import { Sun } from "@phosphor-icons/react/dist/ssr/Sun";
+import { Bed } from "@phosphor-icons/react/dist/ssr/Bed";
+import { ShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
 import { Reveal } from "@/components/reveal";
 import { AnimalTrack, BeadLine, SunMark } from "@/components/safari-motifs";
 import { ScrollProgress } from "@/components/scroll-progress";
 
-const experiences = [
-  { image: "/images/lion.jpg", tag: "Samburu National Reserve", title: "Untamed encounters" },
-  { image: "/images/sunset.jpg", tag: "Private sundowners", title: "Golden silence" },
-  { image: "/images/springboks.jpg", tag: "Walk with local guides", title: "Closer to the wild" },
+const villaHighlights = [
+  {
+    image: "/images/mayiana-master-bedroom.jpg",
+    tag: "Master & Deluxe Suites",
+    title: "Quiet slumber",
+    copy: "Crisp white linens, mosquito canopy netting, handcrafted wood furnishings, and views that awaken with the sunrise.",
+  },
+  {
+    image: "/images/mayiana-living-grand.jpg",
+    tag: "High-Ceiling Living",
+    title: "Room to breathe",
+    copy: "Soaring double-height ceilings, clerestory light, plush armchairs, and an open layout made for unhurried conversations.",
+  },
+  {
+    image: "/images/mayiana-balcony-turf.jpg",
+    tag: "Panoramic Verandas",
+    title: "Savanna terraces",
+    copy: "Upper and lower balconies with artificial turf and woven lounge chairs looking out toward ancient acacia plains.",
+  },
 ];
 
 const dayChapters = [
-  { time: "05:42", label: "Dawn", title: "The bush wakes first", copy: "Coffee in hand, follow fresh tracks into the cool blue morning before the rest of the world stirs.", image: "/images/car-3.jpg" },
-  { time: "10:15", label: "Late morning", title: "Meet the north", copy: "Spend time with community-led conservation stories and the remarkable wildlife of Northern Kenya.", image: "/images/springboks.jpg" },
-  { time: "13:30", label: "Midday", title: "Lunch without walls", copy: "A table beneath an acacia, a river nearby, and nowhere else you are expected to be.", image: "/images/hippos.jpg" },
-  { time: "18:21", label: "Golden hour", title: "Stay for the silence", copy: "Watch the land turn copper over a fireside sundowner as the first stars find the sky.", image: "/images/sunset.jpg" },
+  {
+    time: "06:14",
+    label: "Dawn",
+    title: "Coffee over copper skies",
+    copy: "Brew fresh Kenyan coffee in the kitchen and step out onto the terrace as the sun crests the Samburu ridges in golden amber.",
+    image: "/images/mayiana-sunrise.jpg",
+  },
+  {
+    time: "11:30",
+    label: "Midday",
+    title: "Sanctuary from the heat",
+    copy: "Cool tiled floors, gentle cross-breezes, and high-speed Wi-Fi let you catch up on work, read, or nap in deep stillness.",
+    image: "/images/mayiana-living-doors.jpg",
+  },
+  {
+    time: "16:20",
+    label: "Afternoon",
+    title: "Explore Samburu on your terms",
+    copy: "Take your vehicle into nearby Samburu National Reserve to spot Grevy's zebras, Beisa oryx, and elephants along the river.",
+    image: "/images/explore-grevys-zebra.jpg",
+  },
+  {
+    time: "19:45",
+    label: "Nightfall",
+    title: "Lantern light & stars",
+    copy: "Dine on the veranda under vintage lanterns before the Milky Way blazes across one of Africa's darkest, clearest skies.",
+    image: "/images/mayiana-veranda-night.jpg",
+  },
 ];
 
-const wildGallery = [
-  { name: "Lion", note: "The patient hunter", image: "/images/lion.jpg" },
-  { name: "Grevy’s zebra", note: "Northern Kenya icon", image: "/images/zebra-eye.jpg" },
-  { name: "Impala", note: "Grace in motion", image: "/images/impala.jpg" },
-  { name: "Crocodile", note: "Keeper of the river", image: "/images/croc.jpg" },
-  { name: "Springbok", note: "Life on the plains", image: "/images/springboks-side.jpg" },
+const localAttractions = [
+  {
+    name: "Grevy’s Zebra",
+    note: "Samburu Special Five",
+    image: "/images/explore-grevys-zebra.jpg",
+    desc: "The world's largest and most endangered zebra, native to northern Kenya's arid grasslands.",
+  },
+  {
+    name: "Beisa Oryx",
+    note: "Special Five Icon",
+    image: "/images/explore-beisa-oryx.jpg",
+    desc: "Striking antelope with long, rapier horns perfectly adapted to the hot Samburu terrain.",
+  },
+  {
+    name: "Ewaso Nyiro River",
+    note: "River of Brown Water",
+    image: "/images/explore-riverbed-zebra.jpg",
+    desc: "The vital lifeline running through Samburu, fringed with iconic doum palms and elephant crossings.",
+  },
+  {
+    name: "Grant’s Gazelle",
+    note: "Grace on the Plains",
+    image: "/images/explore-grants-gazelle.jpg",
+    desc: "Graceful herds grazing freely across the open golden scrubland just outside our gate.",
+  },
+  {
+    name: "Samburu Hills",
+    note: "Sacred Geology",
+    image: "/images/explore-samburu-landscape.jpg",
+    desc: "Dramatic volcanic outcrops and sacred peaks including Mount Ololokwe rising on the horizon.",
+  },
 ];
 
 export default function Home() {
-  return <>
-    <ScrollProgress />
-    <section className="hero">
-      <Image src="/images/car-hero.jpg" alt="Safari vehicle crossing the Samburu landscape" fill priority className="hero-bg" />
-      <div className="hero-sun"><SunMark /></div>
-      <div className="vertical-tag">0.5104° N — 37.1612° E</div>
-      <div className="hero-content">
-        <p className="hero-kicker">Private journeys · Northern Kenya</p>
-        <h1>Follow the <em>wild.</em></h1>
-        <div className="hero-bottom"><p>Travel slowly. Feel deeply. Discover Samburu through the people who call it home.</p><div className="hero-stamp"><AnimalTrack/><span>Born in<br/>the north</span></div><a href="#discover" className="hero-scroll" aria-label="Discover more"><ArrowDown size={18}/></a></div>
+  return (
+    <>
+      <ScrollProgress />
+
+      {/* Hero Section */}
+      <section className="hero">
+        <Image
+          src="/images/mayiana-hero-exterior.jpg"
+          alt="Mayiana private luxury villa nestled in the Samburu savanna"
+          fill
+          priority
+          className="hero-bg"
+        />
+        <div className="hero-sun"><SunMark /></div>
+        <div className="vertical-tag">0.5104° N · 37.1612° E</div>
+        <div className="hero-content">
+          <p className="hero-kicker">Private Villa · Airbnb Accommodation · Northern Kenya</p>
+          <h1>A sanctuary in the <em>savanna.</em></h1>
+          <div className="hero-bottom">
+            <p>
+              Your secluded architectural home in Samburu. Complete privacy, spacious suites, panoramic verandas, and endless northern skies.
+            </p>
+            <div className="hero-stamp">
+              <AnimalTrack />
+              <span>Mayiana<br />Villa</span>
+            </div>
+            <a href="#welcome" className="hero-scroll" aria-label="Discover Mayiana">
+              <ArrowDown size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Decorative Trail Rail */}
+      <div className="trail-rail">
+        <div>
+          PRIVATE VILLA RETREAT <i /> EXCLUSIVE USE <i /> SOLAR POWERED & STARLINK <i /> 
+          SAMBURU HORIZONS <i /> PANORAMIC VERANDAS <i /> YOUR HOME IN THE WILD <i /> 
+          PRIVATE VILLA RETREAT <i /> EXCLUSIVE USE <i /> SOLAR POWERED & STARLINK <i /> 
+          SAMBURU HORIZONS
+        </div>
       </div>
-    </section>
-    <div className="trail-rail"><div>ELEPHANT COUNTRY <i/> RED EARTH <i/> ENDLESS SKIES <i/> SAMBURU STORIES <i/> ELEPHANT COUNTRY <i/> RED EARTH <i/> ENDLESS SKIES <i/> SAMBURU STORIES</div></div>
 
-    <section className="section intro" id="discover"><BeadLine/><div className="intro-grid">
-      <Reveal className="intro-image"><Image src="/images/zebra-eye.jpg" alt="The eye and markings of a Samburu zebra" fill sizes="(max-width: 900px) 100vw, 50vw" /></Reveal>
-      <Reveal className="intro-copy" delay={.12}><p className="eyebrow">This is Maiyana</p><h2>Not a tour.<br/>A <em>homecoming.</em></h2><p>Maiyana means blessing. Ours is an invitation into a land of ochre horizons, rare wildlife and generous stories — experienced with intimacy, intention and the freedom to linger.</p><Link href="/about" className="text-link">Our philosophy <ArrowUpRight size={15}/></Link><div className="stats"><div><strong>100%</strong><span>Locally rooted</span></div><div><strong>12</strong><span>Signature moments</span></div><div><strong>∞</strong><span>Ways to wander</span></div></div></Reveal>
-    </div></section>
+      {/* Welcome & Introduction */}
+      <section className="section intro" id="welcome">
+        <BeadLine />
+        <div className="intro-grid">
+          <Reveal className="intro-image">
+            <Image
+              src="/images/mayiana-living-grand.jpg"
+              alt="Mayiana spacious high-ceiling living room lounge"
+              fill
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </Reveal>
+          <Reveal className="intro-copy" delay={0.12}>
+            <p className="eyebrow">Welcome to Mayiana</p>
+            <h2>Not a crowded camp.<br />A <em>private home.</em></h2>
+            <p>
+              Mayiana means <em>blessing</em>. Tucked into the peaceful Samburu savanna, this multi-story architectural villa offers a rare luxury: complete seclusion, personal space, and the freedom to craft your own time.
+            </p>
+            <p>
+              Whether you are an independent safari traveler, a family seeking tranquility, or remote creatives looking for inspiration, Mayiana is your private base. We provide the comfort, peace, and amenities; Samburu provides the adventure.
+            </p>
+            <div style={{ display: "flex", gap: 20, alignItems: "center", marginTop: 24 }}>
+              <Link href="/the-house" className="text-link">
+                Explore the house & rooms <ArrowUpRight size={15} />
+              </Link>
+              <Link href="/contact" className="button dark">
+                Check Availability
+              </Link>
+            </div>
+            <div className="stats">
+              <div>
+                <strong>100%</strong>
+                <span>Exclusive Privacy</span>
+              </div>
+              <div>
+                <strong>4+</strong>
+                <span>Spacious Suites</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>Solar & Starlink</span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-    <section className="section experiences"><BeadLine light/><div className="section-heading"><Reveal><p className="eyebrow light">Ways to feel alive</p><h2>Made of<br/><em>moments.</em></h2></Reveal><Reveal delay={.1}><p>From the hush before a lion appears to stories shared around a fire, every day is shaped by curiosity rather than a checklist.</p></Reveal></div><div className="experience-grid">{experiences.map((item,i)=><Reveal key={item.title} delay={i*.08}><article className="experience-card"><span className="card-number">0{i+1}</span><Image src={item.image} alt={item.title} fill sizes="(max-width: 900px) 100vw, 33vw"/><div><span>{item.tag}</span><h3>{item.title}</h3></div></article></Reveal>)}</div></section>
+      {/* The Residence Highlights */}
+      <section className="section experiences">
+        <BeadLine light />
+        <div className="section-heading">
+          <Reveal>
+            <p className="eyebrow light">The Residence</p>
+            <h2>Thoughtful spaces,<br /><em>timeless views.</em></h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p>
+              Designed to connect you with the savanna while offering modern sanctuary. Large sliding glass doors, cool tiled floors, and panoramic verandas frame the wild beauty of Samburu.
+            </p>
+          </Reveal>
+        </div>
+        <div className="experience-grid">
+          {villaHighlights.map((item, i) => (
+            <Reveal key={item.title} delay={i * 0.08}>
+              <article className="experience-card">
+                <span className="card-number">0{i + 1}</span>
+                <Image src={item.image} alt={item.title} fill sizes="(max-width: 900px) 100vw, 33vw" />
+                <div>
+                  <span>{item.tag}</span>
+                  <h3>{item.title}</h3>
+                  <p style={{ color: "#eee", fontSize: 13, marginTop: 8, lineHeight: 1.6 }}>{item.copy}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 60 }}>
+          <Link href="/the-house" className="button light">
+            Tour all rooms & amenities <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
 
-    <section className="day-story"><div className="day-story-head"><Reveal><p className="eyebrow">One remarkable day</p><h2>From first light<br/>to <em>firelight.</em></h2></Reveal><Reveal><p>No rigid schedules. Just a natural rhythm, shaped by wildlife, weather and whatever captures your imagination.</p></Reveal></div><div className="day-chapters">{dayChapters.map((chapter,i)=><article className="day-chapter" key={chapter.time}><div className="day-time"><span>0{i+1}</span><strong>{chapter.time}</strong><small>{chapter.label}</small></div><Reveal className="day-image"><Image src={chapter.image} alt={chapter.title} fill sizes="(max-width: 900px) 100vw, 52vw"/></Reveal><Reveal className="day-copy"><h3>{chapter.title}</h3><p>{chapter.copy}</p></Reveal></article>)}</div></section>
+      {/* Amenity Pill Strip */}
+      <section className="section" style={{ background: "var(--paper)", paddingBlock: 60, borderBottom: "1px solid var(--line)" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 32, alignItems: "center" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Sun size={24} color="var(--ember)" />
+            <span style={{ fontSize: 13, fontWeight: 600 }}>24/7 Solar Electricity & Backup</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <WifiHigh size={24} color="var(--ember)" />
+            <span style={{ fontSize: 13, fontWeight: 600 }}>High-Speed Starlink Wi-Fi</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <Bed size={24} color="var(--ember)" />
+            <span style={{ fontSize: 13, fontWeight: 600 }}>King & Double Canopy Bedding</span>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <ShieldCheck size={24} color="var(--ember)" />
+            <span style={{ fontSize: 13, fontWeight: 600 }}>On-Site Caretaker & 24hr Security</span>
+          </div>
+        </div>
+      </section>
 
-    <section className="wildlife-section"><div className="wildlife-heading"><Reveal><p className="eyebrow light">Meet your neighbours</p><h2>The wild has<br/><em>many faces.</em></h2></Reveal><p>Drag, scroll, or simply wander through.</p></div><div className="wildlife-strip">{wildGallery.map((animal,i)=><article className="wildlife-card" key={animal.name}><Image src={animal.image} alt={animal.name} fill sizes="(max-width: 700px) 78vw, 30vw"/><span>0{i+1}</span><div><small>{animal.note}</small><h3>{animal.name}</h3></div></article>)}</div></section>
+      {/* A Day in the Villa */}
+      <section className="day-story">
+        <div className="day-story-head">
+          <Reveal>
+            <p className="eyebrow">Living at Mayiana</p>
+            <h2>Follow your own<br /><em>natural rhythm.</em></h2>
+          </Reveal>
+          <Reveal>
+            <p>
+              No rigid bell schedules or shared tour groups. Sleep in late, cook at your leisure, work undisturbed, or head out for early morning wildlife viewing whenever the mood strikes.
+            </p>
+          </Reveal>
+        </div>
+        <div className="day-chapters">
+          {dayChapters.map((chapter, i) => (
+            <article className="day-chapter" key={chapter.time}>
+              <div className="day-time">
+                <span>0{i + 1}</span>
+                <strong>{chapter.time}</strong>
+                <small>{chapter.label}</small>
+              </div>
+              <Reveal className="day-image">
+                <Image src={chapter.image} alt={chapter.title} fill sizes="(max-width: 900px) 100vw, 52vw" />
+              </Reveal>
+              <Reveal className="day-copy">
+                <h3>{chapter.title}</h3>
+                <p>{chapter.copy}</p>
+              </Reveal>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    <section className="quote-section"><Reveal><blockquote>“You don’t visit Samburu. You let it change the way you see.”</blockquote><p>The Maiyana way</p></Reveal></section>
+      {/* Local Attractions / Explore Samburu Strip */}
+      <section className="wildlife-section">
+        <div className="wildlife-heading">
+          <Reveal>
+            <p className="eyebrow light">Things to do in Samburu</p>
+            <h2>Nearby wildlife &<br /><em>local wonders.</em></h2>
+          </Reveal>
+          <p>We provide the home · Samburu provides the adventure</p>
+        </div>
+        <div className="wildlife-strip">
+          {localAttractions.map((item, i) => (
+            <article className="wildlife-card" key={item.name}>
+              <Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 78vw, 30vw" />
+              <span>0{i + 1}</span>
+              <div>
+                <small>{item.note}</small>
+                <h3>{item.name}</h3>
+                <p style={{ color: "#d0d4cd", fontSize: 12, marginTop: 6, lineHeight: 1.5 }}>{item.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 40 }}>
+          <Link href="/explore-samburu" className="button light">
+            Discover local attractions & activities <ArrowUpRight size={15} />
+          </Link>
+        </div>
+      </section>
 
-    <section className="section choose-rhythm"><div className="section-heading"><Reveal><p className="eyebrow">Choose your rhythm</p><h2>How do you<br/><em>want to feel?</em></h2></Reveal><Reveal><p>Climb, listen, celebrate, rest. Build a journey around the energy you want to bring home.</p></Reveal></div><div className="rhythm-grid"><Link href="/packages#builder" className="rhythm-card rhythm-adventure"><Image src="/images/car-2.jpg" alt="Adventure through Samburu" fill/><span>For the curious</span><h3>Go further.</h3><ArrowUpRight size={28}/></Link><Link href="/packages#builder" className="rhythm-card rhythm-slow"><Image src="/images/sunset.jpg" alt="Slow evening in Samburu" fill/><span>For the unhurried</span><h3>Stay longer.</h3><ArrowUpRight size={28}/></Link></div></section>
+      {/* Philosophical Quote */}
+      <section className="quote-section">
+        <Reveal>
+          <blockquote>“The luxury of Samburu isn’t excess. It’s silence, space, and a home that lets the wild in.”</blockquote>
+          <p>The Mayiana Way · Northern Kenya</p>
+        </Reveal>
+      </section>
 
-    <section className="section seasons"><div className="seasons-orbit"><div className="season-center"><AnimalTrack/><span>Samburu<br/>all year</span></div>{[["Jan–Mar","Clear skies","Brilliant wildlife viewing"],["Apr–May","Green season","Dramatic skies, fewer travellers"],["Jun–Oct","Dry season","Wildlife gathers by the river"],["Nov–Dec","Short rains","New life across the plains"]].map((s,i)=><Reveal className={`season season-${i+1}`} key={s[0]} delay={i*.06}><span>{s[0]}</span><h3>{s[1]}</h3><p>{s[2]}</p></Reveal>)}</div></section>
+      {/* Rhythm Choice: Rest vs Explore */}
+      <section className="section choose-rhythm">
+        <div className="section-heading">
+          <Reveal>
+            <p className="eyebrow">Your stay, your choice</p>
+            <h2>How will you<br /><em>spend your days?</em></h2>
+          </Reveal>
+          <Reveal>
+            <p>
+              Mayiana is equally suited for complete slow rest and as a private launching pad for exploring the rugged northern frontier.
+            </p>
+          </Reveal>
+        </div>
+        <div className="rhythm-grid">
+          <Link href="/the-house" className="rhythm-card rhythm-slow">
+            <Image src="/images/mayiana-balcony-chairs.jpg" alt="Relax on the Mayiana balcony" fill />
+            <span>For the unhurried</span>
+            <h3>Stay & unwind.</h3>
+            <ArrowUpRight size={28} />
+          </Link>
+          <Link href="/explore-samburu" className="rhythm-card rhythm-adventure">
+            <Image src="/images/explore-game-drive.jpg" alt="Explore Samburu wildlife and landscape" fill />
+            <span>For the curious</span>
+            <h3>Explore Samburu.</h3>
+            <ArrowUpRight size={28} />
+          </Link>
+        </div>
+      </section>
 
-    <section className="section journeys"><div className="section-heading"><Reveal><p className="eyebrow">Signature journeys</p><h2>Your story,<br/><em>beautifully untamed.</em></h2></Reveal><Reveal><p>Choose a considered starting point, then make it entirely yours. Every journey is private, flexible and paced around you.</p></Reveal></div>{[
-      ["01","The Samburu Soul","Wildlife, culture & slow luxury","5 nights · from $2,480"],
-      ["02","Under Northern Stars","Camping, stargazing & wild mornings","4 nights · from $1,890"],
-      ["03","Mountain & Memory","Mt. Ololokwe, Reteti & village life","6 nights · from $3,150"],
-    ].map((j)=><Link href="/packages" className="journey-row" key={j[0]}><span>{j[0]}</span><h3>{j[1]}</h3><p>{j[2]}</p><div className="meta">{j[3]}</div></Link>)}<div style={{marginTop:40}}><Link href="/packages" className="button dark">Explore all journeys <ArrowUpRight size={15}/></Link></div></section>
+      {/* Seasons Section */}
+      <section className="section seasons">
+        <div className="seasons-orbit">
+          <div className="season-center">
+            <AnimalTrack />
+            <span>Samburu<br />all year</span>
+          </div>
+          {[
+            ["Jan – Mar", "Clear Skies", "Warm days, crystal nights, ideal wildlife viewing."],
+            ["Apr – May", "Green Season", "Dramatic cloudscapes, lush plains, uncrowded solace."],
+            ["Jun – Oct", "Dry Season", "Animals gather along the Ewaso Nyiro riverbed."],
+            ["Nov – Dec", "Short Rains", "Flowering flora, vibrant birdlife, and cool breezes."],
+          ].map((s, i) => (
+            <Reveal className={`season season-${i + 1}`} key={s[0]} delay={i * 0.06}>
+              <span>{s[0]}</span>
+              <h3>{s[1]}</h3>
+              <p>{s[2]}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-    <section className="home-finale"><Image src="/images/springboks-side.jpg" alt="Wildlife crossing the Samburu plains" fill/><div className="home-finale-inner"><Reveal><p className="eyebrow light">Your turn</p><h2>Come back with<br/>a <em>wilder story.</em></h2><p>Tell us what you dream about. We’ll take care of the road, the room, the meals and every beautiful detail in between.</p><Link href="/contact" className="button light">Start planning <ArrowUpRight size={15}/></Link></Reveal></div></section>
-  </>;
+      {/* Home Finale Booking CTA */}
+      <section className="home-finale">
+        <Image
+          src="/images/mayiana-exterior-day.jpg"
+          alt="Mayiana villa exterior in Samburu daylight"
+          fill
+        />
+        <div className="home-finale-inner">
+          <Reveal>
+            <p className="eyebrow light">Your private escape</p>
+            <h2>Ready to experience<br /><em>Mayiana?</em></h2>
+            <p>
+              Direct Airbnb and private bookings. Reserve the entire villa exclusively for your family or travel group, with on-site staff to ensure a seamless stay.
+            </p>
+            <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+              <Link href="/contact" className="button light">
+                Request a reservation <ArrowUpRight size={15} />
+              </Link>
+              <Link href="/the-house" className="button" style={{ borderColor: "#fff", color: "#fff" }}>
+                View rooms & facilities
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
 }
